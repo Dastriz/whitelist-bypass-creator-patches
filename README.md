@@ -196,3 +196,27 @@ capped at 256 KiB, TCP connect timeout is 15 s.
   cookie files because the Go binaries read them directly.
 - DION/Bitrix/Blink/Telemost/VK session cookies are stored as files in
   `%APPDATA%\whitelist-bypass-creator`; keep that folder private.
+
+## Поддержать разработчика · Donations
+
+Если вы считаете проект полезным и хотите поддержать разработку — реквизиты ниже.
+If you find this project useful and wish to support development, use the details below.
+
+### Картой или переводом · Card or transfer
+
+| Способ / Method | Реквизиты / Details |
+|---|---|
+| ЮMoney — карта, СБП | [4100 1196 9994 0503](https://yoomoney.ru/to/4100119699940503) |
+| CloudTips — карта, СБП | [pay.cloudtips.ru/p/0355092c](https://pay.cloudtips.ru/p/0355092c) |
+
+### Криптовалюта · Crypto
+
+| Сеть / Network | Адрес / Address |
+|---|---|
+| ETH, USDT (ERC-20), USDC | `0xe829c84002a7f715b54f86e2d8c3459c7923a196` |
+| USDT (TRC-20), TRON | `TEqTakn9BNgR4XxtV1Rv1NVruXAucCuQsm` |
+| Bitcoin (BTC) | `17es4RLra8AiG3NJTXkSx3aTXAdy8qKkRx` |
+| Litecoin (LTC) | `LVcs4KYRg9pcA7Fympqcq65TvkqTVH4JWW` |
+
+> Проверяйте адрес и сеть перед переводом: средства, отправленные в чужую сеть, вернуть нельзя.
+> Always check the address and network: funds sent on the wrong network cannot be recovered.
