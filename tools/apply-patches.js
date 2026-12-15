@@ -1815,4 +1815,15 @@ patch('dist/renderer/tab-manager.js', [
     '        this.createTab();',
 ]);
 
+patch('dist/renderer/dom.js', [
+    '        if (!activeTab.headlessStarted) {',
+    "            startEl.classList.add('visible');",
+    "            statusEl.style.display = 'none';",
+], [
+    '        if (!activeTab.headlessStarted) {',
+    "            startEl.classList.add('visible');",
+    "            statusEl.style.display = 'none';",
+    '            renderTunnelBadge(activeTab);',
+]);
+
 console.log('all patches applied');

@@ -20,6 +20,9 @@ Go runtime are not part of this repository).
   resizable log drawer, sticky settings footer.
 - English / Русский live switch (UI + bot), persisted in `uiLang`.
 - Saved-room duplicates focus the existing tab; Enter submits join/client forms.
+- Headless start screen hides the empty log drawer and session strip and shows
+  the "Not started" badge; switching from a connected tab no longer leaves a
+  stale badge.
 - Shortcuts: Ctrl+T, Ctrl+W, Ctrl+Tab / Ctrl+Shift+Tab, Ctrl+1..9; tab
   middle-click close; wheel tab scroll.
 - Launch with Windows and auto-connect to the last saved room.

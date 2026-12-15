@@ -15,8 +15,8 @@ const ROOT = path.resolve(__dirname, '..');
 const NSIS_DIR = process.env.NSIS_DIR || path.join(ROOT, 'build', 'tools', 'nsis-3.11');
 const MAKENSIS = path.join(NSIS_DIR, 'makensis.exe');
 const SCRIPT = path.join(ROOT, 'installer', 'installer.nsi');
-const APP_DIR = path.join(ROOT, 'dist', 'WhitelistBypass-Creator-0.5.4-patched');
-const OUT = path.join(ROOT, 'dist', 'WhitelistBypass.Creator-0.5.4-patched-x64.exe');
+const APP_DIR = process.env.APP_DIR ? path.resolve(process.env.APP_DIR) : path.join(ROOT, 'dist', 'WhitelistBypass-Creator-0.5.4-patched');
+const OUT = process.env.INSTALLER_OUT ? path.resolve(process.env.INSTALLER_OUT) : path.join(ROOT, 'dist', 'WhitelistBypass.Creator-0.5.4-patched-x64.exe');
 
 if (!fs.existsSync(MAKENSIS)) {
     throw new Error('makensis not found at ' + MAKENSIS + '; set NSIS_DIR to an NSIS 3.x folder');
@@ -29,7 +29,13 @@ if (!fs.existsSync(path.join(ROOT, 'installer', 'app.ico'))) {
 }
 
 console.log('makensis:', MAKENSIS);
-execFileSync(MAKENSIS, ['/V3', '/NOCD', SCRIPT], { stdio: 'inherit' });
+const nsisArgs = ['/V3', '/NOCD'];
+if (process.env.APP_DIR)
+    nsisArgs.push('/DAPP_DIR=' + APP_DIR);
+if (process.env.INSTALLER_OUT)
+    nsisArgs.push('/DOUT_FILE=' + OUT);
+nsisArgs.push(SCRIPT);
+execFileSync(MAKENSIS, nsisArgs, { stdio: 'inherit' });
 
 if (!fs.existsSync(OUT)) {
     throw new Error('installer was not produced: ' + OUT);

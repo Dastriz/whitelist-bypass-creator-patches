@@ -10,8 +10,12 @@ Unicode true
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\WhitelistBypassCreator"
 !define APPKEY "Software\WhitelistBypassCreator"
 !define ROOT "${__FILEDIR__}\.."
-!define APP_DIR "${ROOT}\dist\WhitelistBypass-Creator-0.5.4-patched"
-!define OUT_FILE "${ROOT}\dist\WhitelistBypass.Creator-0.5.4-patched-x64.exe"
+!ifndef APP_DIR
+  !define APP_DIR "${ROOT}\dist\WhitelistBypass-Creator-0.5.4-patched"
+!endif
+!ifndef OUT_FILE
+  !define OUT_FILE "${ROOT}\dist\WhitelistBypass.Creator-0.5.4-patched-x64.exe"
+!endif
 
 Name "${APPNAME}"
 OutFile "${OUT_FILE}"

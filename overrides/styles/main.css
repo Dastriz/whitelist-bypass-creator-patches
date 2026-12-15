@@ -374,6 +374,8 @@ body.saved-calls-open .stage { display: none !important; }
 .stage-note { max-width: 520px; text-align: center; font-size: 11px; line-height: 1.6; color: var(--faint); }
 
 body:has(#toolbar[style*="flex"]):not(:has(#content webview)) #logsPanel { display: none !important; }
+body:has(#headlessInfo[style*="block"]):has(#headlessStart.visible) #logsPanel { display: none !important; }
+body:has(#headlessInfo[style*="block"]):has(#headlessStart.visible) .session-strip { display: none; }
 
 /* ---------- toolbar / launcher ---------- */
 
