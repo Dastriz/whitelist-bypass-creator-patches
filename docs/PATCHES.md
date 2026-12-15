@@ -134,8 +134,9 @@ Override paths with `NSIS_DIR`, `OUT_DIR`, `APP_DIR`, `INSTALLER_OUT`.
   overlay controls), chip tabs.
 - Transport tiles VK / Telemost / WB Stream / DION / Bitrix / Blink; compact row
   in browser mode.
-- Session screen: status badge, join link, TURN/protocol, QR plate, room and
-  uptime strip, Close session button.
+- Session screen: status badge, join link, TURN/protocol, QR plate (light
+  modules on a dark card matching the window), room and uptime strip, Close
+  session button.
 - "device → call → egress" schematic on the empty stage.
 - Log drawer with a draggable top edge (90 px … 60vh).
 - Settings: sticky footer, VK token/group test, `Allow any user`, password

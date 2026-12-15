@@ -759,7 +759,8 @@ body:has(#content webview) .legacy-row { border-top: none; padding-top: 0; }
 .qr-inner {
   display: grid;
   place-items: center;
-  background: #f4f1ea;
+  background: #0b0e0f;
+  border: 1px solid var(--line);
   padding: 10px;
   min-height: 210px;
 }

@@ -1826,4 +1826,20 @@ patch('dist/renderer/dom.js', [
     '            renderTunnelBadge(activeTab);',
 ]);
 
+// QR code: dark plate matching the window with light modules.
+patch('dist/main/ipc.js', [
+    "            return await QRCode.toDataURL(text, {",
+    "                errorCorrectionLevel: 'M',",
+    '                margin: 1,',
+    '                scale: 6,',
+    '            });',
+], [
+    "            return await QRCode.toDataURL(text, {",
+    "                errorCorrectionLevel: 'M',",
+    '                margin: 1,',
+    '                scale: 6,',
+    "                color: { dark: '#e7ebeb', light: '#0b0e0f' },",
+    '            });',
+]);
+
 console.log('all patches applied');
