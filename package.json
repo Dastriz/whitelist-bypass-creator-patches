@@ -1,0 +1,18 @@
+{
+  "name": "whitelist-bypass-creator-patches",
+  "version": "0.5.4",
+  "private": true,
+  "description": "Patch layer, replacement UI and tooling for Whitelist Bypass Creator 0.5.3 (Electron 45, hardened, EN/RU)",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "fetch:electron": "node tools/fetch-electron.js",
+    "build": "node tools/build-all.js",
+    "build:portable": "node tools/build.js",
+    "build:installer": "node tools/build-installer.js",
+    "test:bot": "node tools/test-bot.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

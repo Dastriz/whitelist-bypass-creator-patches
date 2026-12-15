@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Whitelist Bypass — Creator</title>
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand" title="Whitelist Bypass Creator">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 3h3v18H4zM10.5 7h3v14h-3zM17 11h3v10h-3z"/>
+      </svg>
+    </div>
+    <div class="rail-rule"></div>
+    <button class="rail-btn" id="btnSavedCalls" title="Saved rooms">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8-5.3-2.9-5.3 2.9 1.1-5.8L3.5 9.7l5.9-.8z"/>
+      </svg>
+      <span>Saved</span>
+    </button>
+    <button class="rail-btn" id="btnExportCookies" title="Export cookies for headless mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 19h16"/>
+      </svg>
+      <span>Cookies</span>
+    </button>
+    <button class="rail-btn" id="btnJoiner" title="Join a call as a client (local SOCKS)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.5" y="7" width="7" height="10"/><rect x="13.5" y="7" width="7" height="10"/><path d="M10.5 12h3"/>
+      </svg>
+      <span>Client</span>
+    </button>
+    <div class="rail-spacer"></div>
+    <button class="rail-btn bot" id="tabBot" title="VK bot">Bot: Off</button>
+    <button class="rail-btn" id="btnSettings" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M12 2.8v2.4M12 18.8v2.4M4.6 7.5l2 1.2M17.4 15.3l2 1.2M4.6 16.5l2-1.2M17.4 8.7l2-1.2"/>
+      </svg>
+      <span>Setup</span>
+    </button>
+  </aside>
+
+  <div class="workarea">
+    <header class="topbar">
+      <div class="brandline">
+        <span class="brand-main">WHITELIST BYPASS</span>
+        <span class="brand-sub">creator</span>
+        <span class="brand-ver">0.5.4</span>
+      </div>
+      <div class="topbar-tabs">
+        <div class="tab-bar-tabs" id="tabBar">
+          <div class="tab-add" data-action="add-tab" title="New session">+</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" id="toolbar" style="display:none">
+      <div class="launcher">
+        <div class="launcher-head">
+          <span class="micro">new session · select transport</span>
+          <span class="micro dim">headless runs without a browser</span>
+        </div>
+        <div class="platform-grid">
+          <button class="platform p-vk" id="btnHeadlessVK">
+            <span class="p-name">VK</span>
+            <span class="p-sub">calls · headless</span>
+          </button>
+          <button class="platform p-tm" id="btnHeadlessTM">
+            <span class="p-name">Telemost</span>
+            <span class="p-sub">yandex · headless</span>
+          </button>
+          <button class="platform p-wb" id="btnHeadlessWB">
+            <span class="p-name">WB Stream</span>
+            <span class="p-sub">wildberries · headless</span>
+          </button>
+          <button class="platform p-dion" id="btnHeadlessDion">
+            <span class="p-name">DION</span>
+            <span class="p-sub">rooms · headless</span>
+          </button>
+          <button class="platform p-bitrix" id="btnHeadlessBitrix">
+            <span class="p-name">Bitrix</span>
+            <span class="p-sub">video · headless</span>
+          </button>
+          <button class="platform p-blink" id="btnHeadlessBlink">
+            <span class="p-name">Blink</span>
+            <span class="p-sub">join · headless</span>
+          </button>
+        </div>
+        <div class="legacy-row">
+          <span class="micro dim">in-browser</span>
+          <button class="ghost-btn" id="btnVk">VK web</button>
+          <button class="ghost-btn" id="btnTelemost">Telemost web</button>
+          <span class="spacer"></span>
+          <span class="toolbar-label" id="tunnelLabel" style="display:none">Tunnel</span>
+          <select id="modeSelect" class="select" style="display:none">
+            <option value="dc">DC</option>
+            <option value="pion-video">Video</option>
+          </select>
+          <button class="icon-btn" id="btnSaveLogs" title="Save logs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 19h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="content" id="content">
+      <section class="welcome" id="welcome">
+        <div class="welcome-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h3v18H4zM10.5 7h3v14h-3zM17 11h3v10h-3z"/></svg>
+        </div>
+        <h1>NO ACTIVE SESSION</h1>
+        <p>Open a session, pick a platform, hand the join link to the device that needs internet.</p>
+        <button class="btn-primary wide" id="welcomeNew">+ New session</button>
+        <div class="welcome-steps">
+          <span><b>01</b> new session</span>
+          <span><b>02</b> pick platform</span>
+          <span><b>03</b> create room &rarr; share link</span>
+        </div>
+      </section>
+
+      <div class="stage" id="stage">
+        <div class="stage-line">
+          <div class="stage-node">
+            <span class="stage-num">01</span>
+            <span class="stage-name">device</span>
+            <span class="stage-sub">joiner · socks</span>
+          </div>
+          <span class="stage-connector"></span>
+          <div class="stage-node">
+            <span class="stage-num">02</span>
+            <span class="stage-name">call</span>
+            <span class="stage-sub">vk · telemost · wb · dion</span>
+          </div>
+          <span class="stage-connector"></span>
+          <div class="stage-node">
+            <span class="stage-num">03</span>
+            <span class="stage-name">egress</span>
+            <span class="stage-sub">this machine</span>
+          </div>
+        </div>
+        <p class="stage-note">Pick a transport above. Headless creates the room without a browser; in-browser opens the site with the tunnel hook attached.</p>
+      </div>
+
+      <section class="headless-info" id="headlessInfo">
+        <div class="headless-grid">
+          <div class="headless-left">
+            <div class="headless-head">
+              <h2 class="headless-title" id="headlessTitle">Headless</h2>
+              <div class="headless-badge idle" id="headlessBadge">Not started</div>
+            </div>
+            <div class="headless-status" id="headlessStatus">Starting...</div>
+
+            <div class="headless-start" id="headlessStart">
+              <div class="start-split">
+                <div class="start-block">
+                  <div class="start-kicker">create</div>
+                  <div class="start-title">New room</div>
+                  <div class="start-desc">Open a fresh conference and get a shareable link.</div>
+                  <button class="btn-primary" id="btnHeadlessCreate">Create room</button>
+                </div>
+                <div class="start-block">
+                  <div class="start-kicker">join</div>
+                  <div class="start-title">Existing room</div>
+                  <div class="start-desc" id="headlessStartTargetLabel">Paste a room id or link.</div>
+                  <input type="text" id="headlessStartTarget" class="text-input" placeholder="" autocomplete="off">
+                  <div class="field-error" id="headlessStartError"></div>
+                  <button class="btn-ghost" id="btnHeadlessJoin">Join room</button>
+                </div>
+              </div>
+              <div class="start-block compact" id="headlessDionAccountCard" style="display:none">
+                <div class="start-kicker">dion account</div>
+                <div class="start-desc">Store email and password so the session renews without a browser login.</div>
+                <button class="btn-ghost" id="btnDionAccount">Edit credentials</button>
+              </div>
+              <div class="start-block compact" id="headlessBitrixAccountCard" style="display:none">
+                <div class="start-kicker">bitrix account · optional</div>
+                <div class="start-desc">Portal, email and password let the session renew itself. Without them the app captures cookies from the Bitrix login.</div>
+                <button class="btn-ghost" id="btnBitrixAccount">Edit credentials</button>
+              </div>
+            </div>
+
+            <div class="headless-call-info" id="headlessCallInfo">
+              <div class="data-row">
+                <span class="data-label">Join link</span>
+                <span class="data-value"><a id="headlessJoinLink" href="#" class="headless-link"></a><button class="icon-btn tiny" data-copy="headlessJoinLink" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11"/><path d="M5 15V5h10"/></svg></button><span class="headless-save" data-action="save-call" title="Save this room"></span></span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">TURN</span>
+                <span class="data-value mono" id="headlessTurn"></span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Protocol</span>
+                <span class="data-value mono" id="headlessProtocol"></span>
+              </div>
+            </div>
+
+            <div class="headless-call-info" id="headlessCallInfoTM">
+              <div class="data-row">
+                <span class="data-label">Join link</span>
+                <span class="data-value"><a id="headlessTMJoinLink" href="#" class="headless-link"></a><button class="icon-btn tiny" data-copy="headlessTMJoinLink" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11"/><path d="M5 15V5h10"/></svg></button><span class="headless-save" data-action="save-call" title="Save this room"></span></span>
+              </div>
+              <div class="data-row">
+                <span class="data-label">Protocol</span>
+                <span class="data-value mono" id="headlessTMProtocol"></span>
+              </div>
+            </div>
+
+            <div class="headless-call-info" id="headlessCallInfoWB">
+              <div class="data-row">
+                <span class="data-label">Join link</span>
+                <span class="data-value"><a id="headlessWBJoinLink" href="#" class="headless-link"></a><button class="icon-btn tiny" data-copy="headlessWBJoinLink" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11"/><path d="M5 15V5h10"/></svg></button><span class="headless-save" data-action="save-call" title="Save this room"></span></span>
+              </div>
+            </div>
+
+            <div class="headless-call-info" id="headlessCallInfoDion">
+              <div class="data-row">
+                <span class="data-label">Join link</span>
+                <span class="data-value"><a id="headlessDionJoinLink" href="#" class="headless-link"></a><button class="icon-btn tiny" data-copy="headlessDionJoinLink" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11"/><path d="M5 15V5h10"/></svg></button><span class="headless-save" data-action="save-call" title="Save this room"></span></span>
+              </div>
+            </div>
+
+            <div class="headless-call-info" id="headlessCallInfoBitrix">
+              <div class="data-row">
+                <span class="data-label">Join link</span>
+                <span class="data-value"><a id="headlessBitrixJoinLink" href="#" class="headless-link"></a><button class="icon-btn tiny" data-copy="headlessBitrixJoinLink" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11"/><path d="M5 15V5h10"/></svg></button><span class="headless-save" data-action="save-call" title="Save this room"></span></span>
+              </div>
+            </div>
+
+            <div class="headless-call-info" id="headlessCallInfoBlink">
+              <div class="data-row">
+                <span class="data-label">Join link</span>
+                <span class="data-value"><a id="headlessBlinkJoinLink" href="#" class="headless-link"></a><button class="icon-btn tiny" data-copy="headlessBlinkJoinLink" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11"/><path d="M5 15V5h10"/></svg></button><span class="headless-save" data-action="save-call" title="Save this room"></span></span>
+              </div>
+            </div>
+
+            <div class="headless-call-info" id="headlessLoginInfo">
+              <div class="data-row">
+                <span class="data-label">Login link</span>
+                <span class="data-value"><a id="headlessLoginLink" href="#" class="headless-link"></a><button class="icon-btn tiny" data-copy="headlessLoginLink" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11"/><path d="M5 15V5h10"/></svg></button></span>
+              </div>
+            </div>
+
+            <div class="session-strip">
+              <div class="session-cell">
+                <span class="micro">room</span>
+                <span class="mono" id="sessionRoom">—</span>
+              </div>
+              <div class="session-cell">
+                <span class="micro">uptime</span>
+                <span class="mono" id="sessionUptime">—</span>
+              </div>
+              <div class="session-cell action">
+                <button class="btn-ghost" id="btnCloseSession">Close session</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="headless-right">
+            <div class="qr-plate" id="headlessQrWrap">
+              <div class="qr-inner">
+                <img id="headlessQr" alt="Join link QR">
+              </div>
+              <div class="qr-hint" id="headlessQrHint">Scan in the Android app</div>
+            </div>
+            <div class="rail-note">
+              <span class="micro">egress</span>
+              <p>All tunneled traffic leaves from this machine. Keep the room link private.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="saved-calls" id="savedCallsPanel">
+        <div class="panel-head">
+          <h2>Saved rooms</h2>
+          <span class="micro dim">click join to open a session</span>
+        </div>
+        <div class="saved-calls-empty" id="savedCallsEmpty">No saved rooms yet. Start a call and press the star next to its join link.</div>
+        <div class="saved-calls-list" id="savedCallsList"></div>
+      </section>
+    </main>
+
+    <section class="logs" id="logsPanel" style="display:none">
+      <div class="logs-grip" id="logsGrip" title="Drag to resize"></div>
+      <div class="log-panel">
+        <header class="log-head">
+          <span class="micro">relay</span>
+          <span class="log-tools">
+            <button class="link-btn" id="btnClearRelay">clear</button>
+            <button class="icon-btn tiny" id="btnSaveLogsHeadless" title="Save logs">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 19h16"/></svg>
+            </button>
+          </span>
+        </header>
+        <div class="log-content relay" id="relayLog"></div>
+      </div>
+      <div class="log-panel" id="hookPanel">
+        <header class="log-head">
+          <span class="micro">hook</span>
+          <span class="log-tools"><button class="link-btn" id="btnClearHook">clear</button></span>
+        </header>
+        <div class="log-content hook" id="hookLog"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="popup-overlay" id="settingsPopup">
+  <div class="popup">
+    <header class="popup-head">
+      <h2>Setup</h2>
+      <span class="micro dim">0.5.4 · patched</span>
+    </header>
+
+    <div class="section-label">Language</div>
+    <div class="field">
+      <select id="uiLanguage" class="select wide">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+      </select>
+    </div>
+
+    <div class="section-label">VK bot</div>
+    <div class="field">
+      <label for="vkToken">Community token</label>
+      <input type="password" id="vkToken" placeholder="vk1.a..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="vkGroupId">Group id</label>
+      <input type="number" id="vkGroupId" placeholder="123456789">
+    </div>
+    <div class="field">
+      <label for="vkUserId">Admin user ids</label>
+      <input type="text" id="vkUserId" placeholder="123456789, 987654321">
+      <span class="field-hint">Comma separated. Only these users can control the bot.</span>
+    </div>
+    <label class="check-row danger">
+      <input type="checkbox" id="allowAllUsers">
+      <span>Allow any user <em>the bot is public, anyone in the community can open rooms</em></span>
+    </label>
+    <div class="test-row">
+      <button type="button" class="btn-ghost" id="btnBotTest">Test token &amp; group</button>
+      <span class="test-status" id="botTestStatus"></span>
+    </div>
+
+    <div class="section-label">Upstream proxy</div>
+    <div class="field">
+      <label for="upstreamSocks">SOCKS5 host:port</label>
+      <input type="text" id="upstreamSocks" placeholder="127.0.0.1:1080">
+      <span class="field-hint">Route the tunnel egress through a local VPN or proxy.</span>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="upstreamUser">Username</label>
+        <input type="text" id="upstreamUser" placeholder="optional">
+      </div>
+      <div class="field">
+        <label for="upstreamPass">Password</label>
+        <input type="password" id="upstreamPass" placeholder="optional">
+      </div>
+    </div>
+
+    <div class="section-label">Startup</div>
+    <label class="check-row"><input type="checkbox" id="autoLaunch"><span>Launch with Windows <em>starts hidden in the tray</em></span></label>
+    <label class="check-row"><input type="checkbox" id="autoConnectLast"><span>Auto-connect to the last saved room <em>opens the favorite tunnel on launch</em></span></label>
+
+    <div class="section-label">Runtime</div>
+    <label class="check-row"><input type="checkbox" id="debugLogging"><span>Debug logging</span></label>
+    <label class="check-row"><input type="checkbox" id="allowPrivateDst"><span>Let the joiner reach this local network</span></label>
+    <label class="check-row"><input type="checkbox" id="allowLoopbackDst"><span>Let the joiner reach 127.0.0.1 on this machine</span></label>
+
+    <div class="section-label">Clear sessions</div>
+    <div class="clear-cookies-row">
+      <button type="button" class="btn-chip" data-platform="vk">VK</button>
+      <button type="button" class="btn-chip" data-platform="telemost">Telemost</button>
+      <button type="button" class="btn-chip" data-platform="wbstream">WBStream</button>
+      <button type="button" class="btn-chip" data-platform="dion">DION</button>
+      <button type="button" class="btn-chip" data-platform="bitrix">Bitrix</button>
+      <button type="button" class="btn-chip" data-platform="blink">Blink</button>
+    </div>
+    <div class="test-status" id="clearCookiesStatus"></div>
+
+    <div class="popup-buttons">
+      <button class="btn-ghost" id="btnSettingsCancel">Cancel</button>
+      <button class="btn-primary" id="btnSettingsSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="dionAccountPopup">
+  <div class="popup narrow">
+    <header class="popup-head"><h2>DION account</h2><span class="micro dim">stored locally</span></header>
+    <div class="field">
+      <label for="dionEmail">Email</label>
+      <input type="text" id="dionEmail" placeholder="you@example.com" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="dionPassword">Password</label>
+      <input type="password" id="dionPassword" placeholder="" autocomplete="off">
+    </div>
+    <div class="test-status" id="dionAccountStatus"></div>
+    <div class="popup-buttons">
+      <button class="btn-ghost" id="btnDionAccountCancel">Cancel</button>
+      <button class="btn-primary" id="btnDionAccountSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="bitrixAccountPopup">
+  <div class="popup narrow">
+    <header class="popup-head"><h2>Bitrix account</h2><span class="micro dim">optional</span></header>
+    <div class="field">
+      <label for="bitrixPortal">Portal</label>
+      <input type="text" id="bitrixPortal" placeholder="https://your-portal.bitrix24.ru" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="bitrixEmail">Email</label>
+      <input type="text" id="bitrixEmail" placeholder="you@example.com" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="bitrixPassword">Password</label>
+      <input type="password" id="bitrixPassword" placeholder="" autocomplete="off">
+    </div>
+    <div class="test-status" id="bitrixAccountStatus"></div>
+    <div class="popup-buttons">
+      <button class="btn-ghost" id="btnBitrixAccountCancel">Cancel</button>
+      <button class="btn-primary" id="btnBitrixAccountSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="joinerPopup">
+  <div class="popup narrow">
+    <header class="popup-head">
+      <h2>Client mode</h2>
+      <span class="micro dim">local socks</span>
+    </header>
+    <div class="field">
+      <label for="joinerPlatform">Platform</label>
+      <select id="joinerPlatform" class="select wide">
+        <option value="telemost">Telemost</option>
+        <option value="vk">VK</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="joinerLink">Join link</label>
+      <input type="text" id="joinerLink" placeholder="https://telemost.yandex.ru/j/..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="joinerSocksPort">Local SOCKS port</label>
+      <input type="number" id="joinerSocksPort" value="1080" min="1024" max="65535">
+      <span class="field-hint">Point the device or app at 127.0.0.1:&lt;port&gt;. Keep the call page open in the tab.</span>
+    </div>
+    <div class="test-status" id="joinerStatus"></div>
+    <div class="popup-buttons">
+      <button class="btn-ghost" id="btnJoinerCancel">Cancel</button>
+      <button class="btn-primary" id="btnJoinerStart">Start client</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup-overlay" id="errorPopup">
+  <div class="popup narrow">
+    <header class="popup-head"><h2 class="error-title">Bot error</h2></header>
+    <pre class="error-text" id="errorText"></pre>
+    <div class="popup-buttons">
+      <button class="btn-ghost" id="btnErrorClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>require('./dist/renderer/i18n.js'); require('./dist/renderer/index.js'); require('./dist/renderer/ui.js');</script>
+</body>
+</html>

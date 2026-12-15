@@ -1,0 +1,19 @@
+# Original installer is required for the build but is not distributed here.
+/WhitelistBypass.Creator-*.exe
+
+# Generated build output
+/build/
+/dist/
+*.zip
+*.7z
+
+# Probe screenshots / scratch
+/ui-shots*/
+
+# Dependencies / OS
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
