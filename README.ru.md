@@ -11,6 +11,11 @@ Electron 45.7.0: усиленные webview, консольный интерфе
 Оригинальный установщик 0.5.3 и его Go-бинарники в репозиторий **не входят** —
 см. [Лицензия и границы](#лицензия-и-границы).
 
+**Скачать:** [Releases](https://github.com/Dastriz/whitelist-bypass-creator-patches/releases) —
+установщик и портатив для Windows, Android joiner APK.
+**Инструкция:** [docs/USAGE.ru.md](docs/USAGE.ru.md) (Русский) · [docs/USAGE.md](docs/USAGE.md) (English).
+**Оригинальный проект:** [kulikov0/whitelist-bypass](https://github.com/kulikov0/whitelist-bypass).
+
 ![Лаунчер](docs/screenshots/launcher-en.png)
 
 | Сессия headless | Настройки (RU) |
@@ -45,6 +50,8 @@ DataChannel звонка. Устройство в ограниченной се�
   границе, экспорт `cookies.zip` без паролей DION/Bitrix.
 - Бот: `/help`, статусы комнат, ссылки всех 6 платформ, TTL ожидания ссылки,
   rate limit, backoff long poll, локализация RU.
+- Android joiner APK (`whitelist-bypass.apk`) собран из исходников upstream и
+  приложен к Releases.
 - Electron 45.7.0 (Chromium 156), брендированный exe 0.5.4.0, NSIS-инсталлятор
   per-user и uninstaller.
 
@@ -97,6 +104,7 @@ node tools/cdp-logic-probe.js
   `bot-manager.js`, `keyboard.js` (копируются поверх распакованного `app.asar`).
 - `tools/` — загрузка Electron/NSIS, asar pack/unpack, патчи, сборка, тесты и пробы.
 - `docs/PATCHES.md` — detailed maintenance notes (English), `docs/PATCHES.ru.md` — русская версия.
+- `docs/USAGE.md` / `docs/USAGE.ru.md` — инструкция пользователя: creator, Android, client mode, VK-бот, worker.
 - `CHANGELOG.md` / `CHANGELOG.ru.md` — история изменений на двух языках.
 
 ## Cloudflare Worker
@@ -108,6 +116,10 @@ node tools/cdp-logic-probe.js
 
 ## Лицензия и границы
 
+- Оригинальный проект: <https://github.com/kulikov0/whitelist-bypass>.
+  Этот репозиторий — слой патчей поверх его Windows-установщика 0.5.3.
+- Android APK собран из `android-app/` форка <https://github.com/Dastriz/whitelist-bypass>
+  (коммит `234f050`, v0.5.3) и опубликован в Releases.
 - Код этого репозитория (патчи, оболочка, бот, воркер, установщик, тесты) —
   [MIT](LICENSE).
 - Оригинальный `WhitelistBypass.Creator-0.5.3-x64.exe`, его Go-бинарники

@@ -11,6 +11,11 @@ DPAPI-encrypted secrets.
 The original 0.5.3 installer and its Go binaries are **not** included in this
 repository — see [Scope and license](#scope-and-license).
 
+**Download:** [Releases](https://github.com/Dastriz/whitelist-bypass-creator-patches/releases) —
+Windows installer, portable zip, Android joiner APK.
+**Usage guide:** [docs/USAGE.md](docs/USAGE.md) (English) · [docs/USAGE.ru.md](docs/USAGE.ru.md) (Русский).
+**Original project:** [kulikov0/whitelist-bypass](https://github.com/kulikov0/whitelist-bypass).
+
 ![Launcher](docs/screenshots/launcher-en.png)
 
 | Headless session | Settings (RU) |
@@ -35,6 +40,8 @@ independent transport.
   (`relay --mode *-joiner`), the call page stays visible in a webview.
 - Cloudflare Worker `cf-worker.js`: key-authenticated WS→TCP tunnel with host,
   port and message-size limits.
+- **Android joiner APK** (`whitelist-bypass.apk`) built from the upstream
+  android-app source and attached to Releases.
 
 **Interface**
 - Console-style shell: rail, custom Electron title bar (native overlay),
@@ -97,7 +104,10 @@ tools/
 docs/
   PATCHES.md                 maintenance notes (English)
   PATCHES.ru.md              maintenance notes (Russian)
+  USAGE.md                   user guide: creator, Android, client mode, bot, worker
+  USAGE.ru.md                то же на русском
   screenshots/
+CHANGELOG.md / CHANGELOG.ru.md
 ```
 
 ## Requirements
@@ -170,6 +180,11 @@ capped at 256 KiB, TCP connect timeout is 15 s.
 
 ## Scope and license
 
+- Original project: <https://github.com/kulikov0/whitelist-bypass>.
+  This repository is a patch layer over its Windows installer 0.5.3.
+- Android joiner APK is built from `android-app/` of the upstream source fork
+  <https://github.com/Dastriz/whitelist-bypass> (commit `234f050`, v0.5.3) and
+  published in Releases.
 - This repository's code — patch scripts, replacement UI, bot manager, worker,
   installer script, tests — is licensed under the [MIT License](LICENSE).
 - The original `WhitelistBypass.Creator-0.5.3-x64.exe`, its bundled Go binaries

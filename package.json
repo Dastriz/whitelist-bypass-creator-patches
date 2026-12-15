@@ -2,7 +2,7 @@
   "name": "whitelist-bypass-creator-patches",
   "version": "0.5.4",
   "private": true,
-  "description": "Patch layer, replacement UI and tooling for Whitelist Bypass Creator 0.5.3 (Electron 45, hardened, EN/RU)",
+  "description": "Patch layer, replacement UI and tooling for Whitelist Bypass Creator 0.5.3 by kulikov0/whitelist-bypass (Electron 45, EN/RU)",
   "license": "MIT",
   "type": "commonjs",
   "scripts": {

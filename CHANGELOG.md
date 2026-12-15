@@ -59,3 +59,11 @@ Go runtime are not part of this repository).
   → portable folder, zip, NSIS setup.
 - Asserted patch anchors; asar round-trip self-test; rcedit branding.
 - Bot unit tests; CDP probes for UI, i18n, secrets, startup, joiner, shortcuts.
+
+### Releases and docs
+- GitHub Releases: Windows installer, portable zip, Android joiner APK
+  (`whitelist-bypass.apk`, built from the upstream fork `android-app`, commit
+  `234f050`, v0.5.3).
+- Bilingual usage guide (`docs/USAGE.md`, `docs/USAGE.ru.md`) covering creator,
+  Android joiner, client mode, VK bot setup, worker and troubleshooting.
+- Origin credit: original project <https://github.com/kulikov0/whitelist-bypass>.

@@ -61,3 +61,11 @@ Go-рантайм в этот репозиторий не входят).
   overrides → портативная папка, zip, NSIS-инсталлятор.
 - Проверяемые якоря патчей; round-trip самопроверка asar; брендирование rcedit.
 - Юнит-тесты бота; CDP-пробы для UI, i18n, секретов, запуска, joiner, горячих клавиш.
+
+### Релизы и документация
+- GitHub Releases: установщик Windows, портативный zip, Android joiner APK
+  (`whitelist-bypass.apk`, собран из `android-app/` форка upstream, коммит
+  `234f050`, v0.5.3).
+- Двуязычная инструкция (`docs/USAGE.ru.md`, `docs/USAGE.md`): creator,
+  Android joiner, client mode, настройка VK-бота, worker, диагностика.
+- Указан оригинальный проект: <https://github.com/kulikov0/whitelist-bypass>.
