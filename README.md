@@ -1,5 +1,7 @@
 # Whitelist Bypass Creator — patched build
 
+**English** | [Русский](README.ru.md)
+
 Patch layer, replacement UI and build tooling for the Windows app
 **Whitelist Bypass Creator 0.5.3**. The result is a patched 0.5.4 build on
 Electron 45.7.0 with hardened webviews, a redesigned console interface,
@@ -93,7 +95,8 @@ tools/
   test-bot.js                bot logic tests (no network)
   cdp-*.js, probe-*.js       CDP / signaling probes
 docs/
-  PATCHES.ru.md              detailed maintenance notes (Russian)
+  PATCHES.md                 maintenance notes (English)
+  PATCHES.ru.md              maintenance notes (Russian)
   screenshots/
 ```
 

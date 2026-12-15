@@ -1,5 +1,7 @@
 # Whitelist Bypass Creator — patched build
 
+[English](README.md) | **Русский**
+
 Слой патчей, новая оболочка и сборочные инструменты для Windows-приложения
 **Whitelist Bypass Creator 0.5.3**. На выходе — патченная сборка 0.5.4 на
 Electron 45.7.0: усиленные webview, консольный интерфейс, языки English/Русский,
@@ -94,7 +96,8 @@ node tools/cdp-logic-probe.js
 - `overrides/` — новый `index.html`, `styles/main.css`, `i18n.js`, `ui.js`,
   `bot-manager.js`, `keyboard.js` (копируются поверх распакованного `app.asar`).
 - `tools/` — загрузка Electron/NSIS, asar pack/unpack, патчи, сборка, тесты и пробы.
-- `docs/PATCHES.ru.md` — подробные заметки по сопровождению (русский).
+- `docs/PATCHES.md` — detailed maintenance notes (English), `docs/PATCHES.ru.md` — русская версия.
+- `CHANGELOG.md` / `CHANGELOG.ru.md` — история изменений на двух языках.
 
 ## Cloudflare Worker
 

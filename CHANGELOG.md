@@ -1,5 +1,7 @@
 # Changelog
 
+**English** | [Русский](CHANGELOG.ru.md)
+
 ## 0.5.4-patched — 2026-12-15
 
 Patch build on top of Whitelist Bypass Creator 0.5.3 (original binaries and
