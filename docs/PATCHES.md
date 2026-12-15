@@ -147,6 +147,9 @@ Override paths with `NSIS_DIR`, `OUT_DIR`, `APP_DIR`, `INSTALLER_OUT`.
 - Saved room duplicates focus the existing tab; per-room uptime does not reset
   on tab switch; the headless start screen hides the empty log drawer and
   session strip and shows the "Not started" badge.
+- Rail logo is a Home button: it deselects the active tab and shows the home
+  launcher/stage; tabs and tunnels keep running, launcher tiles create a new
+  tab when pressed from home.
 - Segoe UI + Bahnschrift + Cascadia Mono; default Electron menu removed.
 
 ### Interface language (English / Русский)

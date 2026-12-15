@@ -16,6 +16,11 @@
         });
     }
 
+    document.getElementById('btnHome')?.addEventListener('click', () => {
+        if (typeof window.__goHome === 'function')
+            window.__goHome();
+    });
+
     const logs = document.getElementById('logsPanel');
     const grip = document.getElementById('logsGrip');
     if (logs && grip) {

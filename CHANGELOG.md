@@ -27,6 +27,8 @@ Go runtime are not part of this repository).
   stale badge.
 - QR plate follows the dark theme: light modules on a dark card instead of a
   white square.
+- Rail logo button returns to the home launcher: open tabs and tunnels keep
+  running, the launcher tiles start a new tab from home.
 - Shortcuts: Ctrl+T, Ctrl+W, Ctrl+Tab / Ctrl+Shift+Tab, Ctrl+1..9; tab
   middle-click close; wheel tab scroll.
 - Launch with Windows and auto-connect to the last saved room.

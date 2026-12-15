@@ -197,12 +197,12 @@ check('dist/renderer/tab-manager.js', ['autoLaunch', 'autoConnectLast', 'setSecr
 check('dist/renderer/index.js', ['maybeAutoConnect', 'lastFavorite']);
 check('dist/renderer/dom.js', ['renderTunnelBadge', 'showToast', '__tr(']);
 check('dist/renderer/ui.js', ['logsGrip', 'testBot', 'window.__t']);
-check('dist/renderer/index.js', ['loadSecretsAndStart', '__startJoiner', 'langchange']);
+check('dist/renderer/index.js', ['loadSecretsAndStart', '__startJoiner', 'langchange', '__goHome']);
 check('dist/renderer/i18n.js', ['__setLang', 'НЕТ АКТИВНОЙ СЕССИИ']);
 check('dist/main/tab-manager.js', ['startJoiner', 'IS_CREATOR=false']);
 check('dist/bot/bot-manager.js', ['JOIN_PROMPT_TTL_MS', 'allowAll', 'showHelp', 'Подключаюсь']);
 check('dist/bot/keyboard.js', ['Rooms', 'Refresh', 'Войти по ссылке']);
-check('index.html', ['headlessBadge', 'welcomeNew', 'allowAllUsers', 'btnBotTest', 'joinerPopup', 'autoLaunch', 'autoConnectLast', 'uiLanguage']);
+check('index.html', ['headlessBadge', 'welcomeNew', 'allowAllUsers', 'btnBotTest', 'joinerPopup', 'autoLaunch', 'autoConnectLast', 'uiLanguage', 'btnHome']);
 check('styles/main.css', ['--amber', '.logs-grip', '.headless-badge.ok']);
 
 if (!skipZip) {

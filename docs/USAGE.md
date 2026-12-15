@@ -31,7 +31,8 @@ Original project: <https://github.com/kulikov0/whitelist-bypass>.
 
 1. Click `+` or **+ New session**.
 2. Pick a platform tile: **VK**, **Telemost**, **WB Stream**, **DION**,
-   **Bitrix** or **Blink**.
+   **Bitrix** or **Blink**. (The rail logo button returns to this home launcher
+   at any time without closing tabs or tunnels.)
 3. Click **Create room**.
    - If there is no session for the platform yet, the app opens the login page
      in the tab. Log in once — cookies are saved in the profile and the app

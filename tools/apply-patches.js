@@ -1842,4 +1842,67 @@ patch('dist/main/ipc.js', [
     '            });',
 ]);
 
+// ---------------------------------------------------------------- home button + home launcher
+patch('dist/renderer/dom.js', [
+    '    if (!tm.activeTabId || !tm.tabs[tm.activeTabId]) {',
+    "        welcome.style.display = 'flex';",
+    "        toolbar.style.display = 'none';",
+    "        logsPanel.style.display = 'none';",
+    '        return;',
+    '    }',
+], [
+    '    if (!tm.activeTabId || !tm.tabs[tm.activeTabId]) {',
+    '        const hasTabs = Object.keys(tm.tabs).length > 0;',
+    "        welcome.style.display = hasTabs ? 'none' : 'flex';",
+    "        toolbar.style.display = hasTabs ? 'flex' : 'none';",
+    "        logsPanel.style.display = 'none';",
+    "        const headlessEl = document.getElementById('headlessInfo');",
+    '        if (headlessEl)',
+    "            headlessEl.style.display = 'none';",
+    '        return;',
+    '    }',
+]);
+
+patch('dist/renderer/index.js', [
+    'function bindToolbarEvents() {',
+    "    document.getElementById('btnVk').addEventListener('click', () => (0, dom_1.loadURL)(tm, constants_1.VK_IM_URL));",
+    "    document.getElementById('btnTelemost').addEventListener('click', () => (0, dom_1.loadURL)(tm, constants_1.TELEMOST_URL));",
+    "    document.getElementById('btnHeadlessVK').addEventListener('click', () => tm.switchToHeadless(types_1.Platform.VK));",
+    "    document.getElementById('btnHeadlessTM').addEventListener('click', () => tm.switchToHeadless(types_1.Platform.Telemost));",
+    "    document.getElementById('btnHeadlessWB').addEventListener('click', () => tm.switchToHeadless(types_1.Platform.WBStream));",
+    "    document.getElementById('btnHeadlessDion').addEventListener('click', () => tm.switchToHeadless(types_1.Platform.Dion));",
+    "    document.getElementById('btnHeadlessBitrix').addEventListener('click', () => tm.switchToHeadless(types_1.Platform.Bitrix));",
+    "    document.getElementById('btnHeadlessBlink').addEventListener('click', () => tm.switchToHeadless(types_1.Platform.Blink));",
+], [
+    'function bindToolbarEvents() {',
+    '    const ensureTab = () => {',
+    '        if (!tm.activeTabId)',
+    '            tm.createTab();',
+    '    };',
+    "    document.getElementById('btnVk').addEventListener('click', () => { ensureTab(); (0, dom_1.loadURL)(tm, constants_1.VK_IM_URL); });",
+    "    document.getElementById('btnTelemost').addEventListener('click', () => { ensureTab(); (0, dom_1.loadURL)(tm, constants_1.TELEMOST_URL); });",
+    "    document.getElementById('btnHeadlessVK').addEventListener('click', () => { ensureTab(); tm.switchToHeadless(types_1.Platform.VK); });",
+    "    document.getElementById('btnHeadlessTM').addEventListener('click', () => { ensureTab(); tm.switchToHeadless(types_1.Platform.Telemost); });",
+    "    document.getElementById('btnHeadlessWB').addEventListener('click', () => { ensureTab(); tm.switchToHeadless(types_1.Platform.WBStream); });",
+    "    document.getElementById('btnHeadlessDion').addEventListener('click', () => { ensureTab(); tm.switchToHeadless(types_1.Platform.Dion); });",
+    "    document.getElementById('btnHeadlessBitrix').addEventListener('click', () => { ensureTab(); tm.switchToHeadless(types_1.Platform.Bitrix); });",
+    "    document.getElementById('btnHeadlessBlink').addEventListener('click', () => { ensureTab(); tm.switchToHeadless(types_1.Platform.Blink); });",
+]);
+
+patch('dist/renderer/index.js', [
+    'window.__startJoiner = async (platform, link, socksPort) => {',
+], [
+    'window.__goHome = () => {',
+    '    try { savedCalls.hide(); } catch { }',
+    "    document.querySelectorAll('.popup-overlay.visible').forEach((el) => el.classList.remove('visible'));",
+    '    if (tm.activeTabId) {',
+    '        tm.saveCurrentTabLogs();',
+    '        tm.activeTabId = null;',
+    '    }',
+    '    tm.onRender();',
+    '    return true;',
+    '};',
+    'window.__startJoiner = async (platform, link, socksPort) => {',
+]);
+
 console.log('all patches applied');

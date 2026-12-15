@@ -91,6 +91,7 @@ a { color: inherit; }
   border: 1px solid var(--line-2);
   background: #0b0f10;
   color: var(--amber);
+  cursor: pointer;
 }
 
 .rail-brand svg { width: 20px; height: 20px; fill: currentColor; }
@@ -340,7 +341,7 @@ html[lang="ru"] .rail-btn.bot::after { content: "БОТ"; }
 }
 
 body:has(#toolbar[style*="flex"]) .stage { display: flex; }
-body:has(#content webview) .stage { display: none !important; }
+body:has(#content webview:not(.hidden)) .stage { display: none !important; }
 body.saved-calls-open .stage { display: none !important; }
 
 .stage-line { display: flex; align-items: center; gap: 0; max-width: 860px; width: 100%; }
@@ -373,7 +374,7 @@ body.saved-calls-open .stage { display: none !important; }
 
 .stage-note { max-width: 520px; text-align: center; font-size: 11px; line-height: 1.6; color: var(--faint); }
 
-body:has(#toolbar[style*="flex"]):not(:has(#content webview)) #logsPanel { display: none !important; }
+body:has(#toolbar[style*="flex"]):not(:has(#content webview:not(.hidden))) #logsPanel { display: none !important; }
 body:has(#headlessInfo[style*="block"]):has(#headlessStart.visible) #logsPanel { display: none !important; }
 body:has(#headlessInfo[style*="block"]):has(#headlessStart.visible) .session-strip { display: none; }
 
@@ -467,14 +468,14 @@ body:has(#headlessInfo[style*="block"]):has(#headlessStart.visible) .session-str
 }
 .spacer { flex: 1; }
 
-body:has(#content webview) .toolbar { padding: 8px 12px; }
-body:has(#content webview) .launcher-head { display: none; }
-body:has(#content webview) .platform-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-body:has(#content webview) .platform { min-height: 34px; padding: 6px 10px; border-top-width: 1px; }
-body:has(#content webview) .platform .p-name { font-size: 12px; letter-spacing: 0.04em; }
-body:has(#content webview) .platform .p-sub { display: none; }
-body:has(#content webview) .platform::after { display: none; }
-body:has(#content webview) .legacy-row { border-top: none; padding-top: 0; }
+body:has(#content webview:not(.hidden)) .toolbar { padding: 8px 12px; }
+body:has(#content webview:not(.hidden)) .launcher-head { display: none; }
+body:has(#content webview:not(.hidden)) .platform-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+body:has(#content webview:not(.hidden)) .platform { min-height: 34px; padding: 6px 10px; border-top-width: 1px; }
+body:has(#content webview:not(.hidden)) .platform .p-name { font-size: 12px; letter-spacing: 0.04em; }
+body:has(#content webview:not(.hidden)) .platform .p-sub { display: none; }
+body:has(#content webview:not(.hidden)) .platform::after { display: none; }
+body:has(#content webview:not(.hidden)) .legacy-row { border-top: none; padding-top: 0; }
 
 /* ---------- controls ---------- */
 

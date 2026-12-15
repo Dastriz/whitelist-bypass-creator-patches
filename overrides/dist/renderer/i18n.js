@@ -9,6 +9,7 @@
         // rail / topbar
         'Saved': 'Избранное',
         'Cookies': 'Куки',
+        'Home': 'Домой',
         'Client': 'Клиент',
         'Setup': 'Настройки',
         'Saved rooms': 'Избранные комнаты',
